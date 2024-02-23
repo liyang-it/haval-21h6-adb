@@ -2,13 +2,52 @@
 
 ## 1、先下载好需要的app(高德地图、嘟嘟桌面等)
 
-将下载好的app安装包放到 U盘路径下，U盘最好是空的，因为如果u盘文件太多 新手会找不到是哪个文件
+将下载好的app安装包放到 U盘，因为如果u盘文件太多 新手会找不到是哪个文件
 
 [整理好的APP安装包下载](https://www.123pan.com/s/j8L5Vv-JlfzH.html)
 
+
+
+U盘启动车机Wifi ADB脚本重点！！！
+
+把wifiadb脚本文件一起放到u盘里面，u盘插入到车机，车机会自动检测`.sh` script脚本文件并且自动执行，这样自动打开车机 wifi adb功能
+
+文件： `yfautorun.sh`
+
+```sh
+#!/bin/sh
+#开启网络端口5555
+iptables -A INPUT -p tcp --dport  5555 -j ACCEPT
+
+#开启adb端口5555
+setprop service.adb.tcp.port 5555
+stop adbd
+start adbd
+```
+
+文件：`yfautorun.md5`
+
+```sh
++-~xq~,-y,x//,{z-|p|{/{++/-+++|}
+```
+
+u盘里面有这两个文件，就可以打开wifi adb了
+
+
+
+这是我的U盘文件
+
+
+
 ## 2、下载 ADB工具
 
+没有电脑的推荐使用 甲壳虫ADB助手，更简单，将u盘插入到车机，甲壳虫直接连接 `192.168.43.1` 就可以操作车机了
+
+
+
 [ADB工具下载](https://www.123pan.com/s/j8L5Vv-BlfzH.html)
+
+
 
 ADB配置:
 
